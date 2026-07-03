@@ -1,0 +1,39 @@
+﻿@model List<LogiqguruSchool.Models.TBL_M_TEACHERDATA>
+@{
+}
+
+<div class="row mt-5">
+    <h4 class="col-12 card-title mb-3">Teachers List<hr /></h4>
+    <div class="table-responsive col-12">
+        <table id="table1" class="table table-bordered table-striped table-hover table-fw-widget">
+            <thead class="bg-whisper">
+                <tr>
+                    <th class="text-center text-black">ID</th>
+                    <th class="text-center text-black">Teacher Name</th>
+                    <th class="text-center text-black">Mobile Number</th>
+                    <th class="text-center text-black">Email</th>
+                    <th class="text-center text-black">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var item in Model) {
+                <tr class="gradeX bg-white odd" role="row">
+                    <td class="text-center sorting_1">@item.TeacheruniqueId</td>
+                    <td class="text-center"> @item.TeacherName</td>
+                    <td class="text-center"> @item.Mobile</td>
+                    <td class="text-center"><span class="btn btn-primary">@item.EmailId</span></td>
+                    <td align="center">
+                        <a class="badge badge-warning badge-rounded badge-sm text-white" href="../../Home/Teacher?id=@item.Teacher_Id"><small class="mdi mdi-tooltip-edit btn-icon-prepend"></small> Edit</a>&nbsp;&nbsp;
+
+                    </td>
+                    <form action="../../Home/Deleteteacher" method="post">
+                        <input type="hidden" value="@item.Teacher_Id" name="teacherid" />
+                        <td class="text-center text-primary"><input type="submit" class="" value="Delete"></td>
+                    </form>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

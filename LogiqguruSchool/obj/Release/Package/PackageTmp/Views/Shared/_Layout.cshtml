@@ -1,0 +1,264 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Logiqguru | Admin Panel</title>
+    <!-- base:css -->
+    <link rel="stylesheet" href="~/Content/js/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="~/Content/js/vendors/css/vendor.bule.base.css">
+    <!-- endinject -->
+    <!-- plugin css for this page -->
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <link rel="stylesheet" href="~/Content/css/style.css">
+    <!-- endinject -->
+    <link rel="shortcut icon" href="~/Content/images/favicon.png" />
+
+    <script src="Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body class="sidebar-light">
+    <div class="container-scroller">
+        <!-- Menu -->
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="navbar-brand-wrapper align-items-center">
+                <a class="navbar-brand brand-logo" href="/"><img src="~/Content/images/logo.png" alt="logo image" /></a>
+                <a class="navbar-brand brand-logo-mini" href="/"><img src="~/Content/images/logo-mini.png" alt="logo image" /></a>
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="mdi mdi-sort-variant"></span>
+                </button>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <ul class="main-navigation navbar-nav mr-lg-2">
+
+
+                    <li><a href="/Package/Adduserpackage"><i class="mdi mdi-comment-question-outline menu-icon"></i> User Packages</a></li>
+                    <li><a href="/Questions/Searchquestions"><i class="mdi mdi-comment-question-outline menu-icon"></i> Search Questions</a></li>
+
+                    <li><a class="btn btn-success btn-rounded btn-icon-text text-white ml-3 py-2 my-2 my-lg-0" href="/Questions/Addnewquestion"><i class="mdi mdi-plus-circle text-extra-small btn-icon-prepend"></i> Add Question</a></li>
+
+
+
+
+                </ul>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item count-indicator nav-profile dropdown">
+                        <span class="count">3</span>
+                        <a class="nav-link  dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <span class="nav-profile-name">Hi, Admin</span>
+                            <img src="~/Content/images/face28.png" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+                            <form action="../../Account/Logout">
+                                <button class="dropdown-item text-primary" type="submit">
+                                    <i class="mdi mdi-logout"></i>
+                                    Logout
+                                </button>
+                            </form>
+
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown count-indicator arrow-none">
+                        <span class="count bg-success">3</span>
+                        <a class="nav-link dropdown-toggle d-flex align-items-center justify-content-center" id="notificationDropdown" href="#" data-toggle="dropdown">
+                            <i class="mdi mdi-bell-outline mx-0"></i>
+                        </a>
+
+                    </li>
+                </ul>
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu ends -->
+        <!-- main content -->
+        <div class="container-fluid page-body-wrapper">
+            <!-- partial:partials/_sidebar.html -->
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+
+                <ul class="nav">
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="/">
+                            <i class="mdi mdi-home menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Home/Classes">
+                            <i class="mdi mdi-home menu-icon"></i>
+                            <span class="menu-title">Sections</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Home/Teacher">
+                            <i class="mdi mdi-home menu-icon"></i>
+                            <span class="menu-title">Add Teacher</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Home/getteachers">
+                            <i class="mdi mdi-home menu-icon"></i>
+                            <span class="menu-title"> Teacher List</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../Upload/Uploadstudentdata">
+                            <i class="mdi mdi-home menu-icon"></i>
+                            <span class="menu-title"> Uploadstudentdata</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+
+            </nav>
+            <!-- partial -->
+            <div class="main-panel">
+                <div class="content-wrapper p-0 pl-3 pr-3 pt-4">
+
+                    @RenderBody();
+
+                </div>
+                <!-- footer -->
+                <footer class="footer">
+                    <div class="justify-content-center justify-content-sm-between">
+                        <span class="text-center text-sm-left d-block d-sm-inline-block">Copyright © 2020. All rights reserved.</span>
+                        <div class="designer-info float-lg-right float-md-right float-sm-none text-center text-sm-left d-block d-sm-inline-block">
+                            Developed by <a href="http://zoninnovative.com/" target="_blank">Zon Innovative</a>
+                        </div>
+                    </div>
+                </footer>
+                <!-- footer ends -->
+            </div>
+            <!-- main content ends -->
+        </div>
+    </div>
+    <!-- scripts -->
+    <script src="Scripts/jquery-3.3.1.js"></script>
+
+    <script src="Scripts/bootstrap.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=MML_HTMLorMML"></script>
+    <script src="~/Content/js/vendors/js/vendor.bundle.base.js"></script>
+    <script src="~/Content/js/vendors/chart.js/Chart.min.js"></script>
+    <script src="~/Content/js/off-canvas.js"></script>
+    <script src="~/Content/js/hoverable-collapse.js"></script>
+    <script src="~/Content/js/template.js"></script>
+    <script src="~/Content/js/settings.js"></script>
+    <script src="~/Content/js/todolist.js"></script>
+    <script src="~/Content/js/dashboard.js"></script>
+    <script src="~/Content/js/todolist.js"></script>
+    <script type="text/javascript">
+        $(window).on('load', function () {
+            $('.navbar-toggler').click(function () {
+                if ($('.sidebar-offcanvas').hasClass('active')) {
+                    $('.sidebar-offcanvas').removeClass('active')
+                } else {
+                    $('.sidebar-offcanvas').addClass('active')
+                }
+            });
+
+        });
+    </script>
+
+    <script type="text/javascript">
+
+        jQuery("body").prepend('<div class="pre-loader"></div>');
+        jQuery(document).ready(function () {
+            $(".pre-loader").hide();
+
+        });
+        $('.navbar .navbar-brand-wrapper .navbar-toggler').click(function () {
+            if ($('.main-panel').hasClass('active')) {
+                $('.main-panel').removeClass('active');
+            } else {
+                $('.main-panel').addClass('active');
+            }
+        });
+    </script>
+    <!-- scripts ends -->
+    <style>
+        .main-navigation {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .main-navigation li {
+                display: block;
+                position: relative;
+                float: left;
+            }
+
+                .main-navigation li ul {
+                    display: none;
+                }
+
+                .main-navigation li a {
+                    display: block;
+                    padding: 6px 10px;
+                    text-decoration: none;
+                    white-space: nowrap;
+                    color: #686868;
+                }
+
+                    .main-navigation li a:hover {
+                        background: #e9ecef;
+                    }
+
+                .main-navigation li:hover > ul {
+                    display: block;
+                    position: absolute;
+                    min-width: 100%;
+                    padding-left: 0;
+                }
+
+                    .main-navigation li:hover > ul.ml {
+                        display: block;
+                        position: absolute;
+                        left: 135px;
+                        top: 0;
+                    }
+
+                .main-navigation li:hover li {
+                    float: none;
+                    text-align: left;
+                    border-bottom: 1px solid #ebc8fb;
+                }
+
+                .main-navigation li:hover a {
+                    background: #e9ecef;
+                }
+
+                .main-navigation li:hover li a:hover {
+                    background: #2c3e50;
+                    color: #fff;
+                    text-align: left;
+                }
+
+                .main-navigation li ul li {
+                    border-top: 0;
+                }
+
+        .main-navigationul ul ul {
+            left: 100%;
+            top: 0;
+        }
+
+        ul.main-navigation:before,
+        ul.main-navigation:after {
+            content: " "; /* 1 */
+            display: table; /* 2 */
+        }
+
+        .main-navigation:after {
+            clear: both;
+        }
+    </style>
+</body>
+</html>

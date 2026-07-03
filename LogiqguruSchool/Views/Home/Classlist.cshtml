@@ -1,0 +1,47 @@
+﻿@model List<LogiqguruSchool.Models.Classdata>
+@{
+    ViewBag.Title = "Classlist";
+}
+<div class="row mb-5">
+    <h4 class="col-12 card-title mb-3">Classes List<hr /></h4>
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="table1" class="table table-bordered table-striped table-hover table-fw-widget">
+                        <thead class="bg-whisper">
+                            <tr>
+                                <th class="text-center text-black">Class Name</th>
+
+                                <th class="text-center text-black">Section Name</th>
+                                <th class="text-center text-black">Total</th>
+
+                                <th class="text-center text-black"> Assigned</th>
+
+                                <th class="text-center text-black"> UnAssigned</th>
+                                <th class="text-center text-black">View</th>
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="gradeX bg-white odd" role="row">
+                                    <td class="text-center sorting_1">@item.ClassName</td>
+                                    <td class="text-center sorting_1">@item.SECTION_NAME</td>
+                                    <td class="text-center sorting_1">@(item.TotalAssignedUsers+item.TotalUnAssignedUsers)</td>
+
+                                    <td class="text-center sorting_1">@item.TotalAssignedUsers</td>
+                                    <td class="text-center sorting_1"><a href="../../Home/Unassignedstudents?Id=@item.SECTION_ID" class="btn btn-outline-success"> @item.TotalUnAssignedUsers</a></td>
+                                    <td class="text-center sorting_1"><a href="../../Home/Studentdata?Id=@item.SECTION_ID&cid=@item.ClassName&sid=@item.SECTION_NAME" class="badge badge-warning badge-rounded badge-sm text-white"><i class="mdi mdi-eye btn-icon-prepend"></i> View Assigned Students</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

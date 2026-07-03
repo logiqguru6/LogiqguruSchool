@@ -1,0 +1,56 @@
+﻿@model List<LogiqguruSchool.Models.Studentsdatafromsectionid>
+@{
+    ViewBag.Title = "Studentdata";
+    Layout = @"~\Views\Shared\_Layout1.cshtml";
+
+}
+
+<div class="row mb-5">
+    <h4 class="col-12 card-title mb-3">Student Data<hr /></h4>
+   
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <span class="text-dark pr-3">
+                    Class:<strong class="h5">@Request.QueryString["cid"]</strong>
+                </span>
+                <span class="text-dark pr-3">
+                    Section:<strong class="h5">@Request.QueryString["sid"]</strong>
+                </span>
+                <div class="table-responsive pt-2">
+                    <table id="table1" class="table table-bordered table-striped table-hover table-fw-widget">
+                        <thead class="bg-whisper">
+                            <tr>
+                                <th class="text-center text-black">User Name</th>
+
+                                <th class="text-center text-black">FirstName</th>
+                                <th class="text-center text-black">TotalWorksheets</th>
+                                <th class="text-center text-black">Completed</th>
+                                <th class="text-center text-black">Pending</th>
+                                <th class="text-center text-black">View Analysis</th>
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="gradeX bg-white odd" role="row">
+                                    <td class="text-center sorting_1">@item.UserName</td>
+                                    <td class="text-center sorting_1">@item.FirstName</td>
+                                    <td class="text-center sorting_1">@item.TotalWorksheets</td>
+                                    <td class="text-center sorting_1">@item.Completed</td>
+                                    <td class="text-center sorting_1">@item.Pending</td>
+                                    <td class="text-center sorting_1"><a class="badge badge-warning badge-rounded badge-sm text-white" href="../../Teacher/Drillhistory?id=@item.SubUserId"><small class="mdi mdi-tooltip-edit btn-icon-prepend"></small> Analysis</a></td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

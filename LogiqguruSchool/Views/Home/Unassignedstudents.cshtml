@@ -1,0 +1,39 @@
+﻿@model List<LogiqguruSchool.Models.Tbl_M_UserInfo>
+@{
+    ViewBag.Title = "Studentslist";
+}
+
+<div class="row">
+    <h4 class="col-12 card-title mb-3">Students List<hr /></h4>
+    <div class="table-responsive col-12">
+        <table id="table1" class="table table-bordered table-striped table-hover table-fw-widget">
+            <thead class="bg-whisper">
+                <tr>
+                    <th class="text-center text-black">User Name</th>
+                    <th class="text-center text-black">Mobile Number</th>
+                    <th class="text-center text-black">City</th>
+                    <th class="text-center text-black">First Name</th>
+                    <th class="text-center text-black">Created Date</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr class="gradeX bg-white odd" role="row">
+                    <td class="text-center"> <span class="btn btn-primary">@item.UserName</span></td>
+                    <td class="text-center"> @item.Mobile</td>
+                    <td class="text-center">@item.City></td>
+                    <td class="text-center">@item.FirstName></td>
+                    <td class="text-center">@item.CreatedOn></td>
+
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<script>
+
+</script>

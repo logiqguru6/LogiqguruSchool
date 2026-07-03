@@ -1,0 +1,33 @@
+﻿@model LogiqguruSchool.Models.Filedata
+@{
+    ViewBag.Title = "Filedata";
+}
+
+
+<div class="row mt-5">
+    <h4 class="col-12 card-title mb-3">Recent File data<hr /></h4>
+    <div class="table-responsive col-12">
+        <table id="table1" class="table table-bordered table-striped table-hover table-fw-widget">
+            <thead class="bg-whisper">
+                <tr>
+                    <th class="text-center text-black">FileId</th>
+                    <th class="text-center text-black">File_Name</th>
+                    <th class="text-center text-black">Assigned records</th>
+                    <th class="text-center text-black">Duplicates</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="gradeX bg-white odd" role="row">
+                    <td class="text-center sorting_1">@Model.File_ID</td>
+                    <td class="text-center sorting_1">@Model.File_Name</td>
+
+                    <td class="text-center sorting_1">@Model.Success</td>
+                    <td class="text-center sorting_1">@Model.Failure</td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

@@ -1,0 +1,103 @@
+﻿@model List<LogiqguruSchool.Models.Classwithsections>
+@{
+    ViewBag.Title = "Uploadstudentdata";
+}
+<div class="row row-sm mb-5">
+    <h4 class="col-12 card-title mb-3">Upload Student Data<hr /></h4>
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <a href="javascript:;" onclick="Submit()" class="btn btn-success btn-rounded btn-with-icon float-right"><i class="typcn typcn-download"></i> Download Sample</a>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="clearfix">
+                        <div class="alert alert-success alert-dismissible text-center" style="margin-top:18px;">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+                            <strong>
+                                @TempData["Success"]
+                            </strong>
+                        </div>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+
+                    <div class="clearfix">
+                        <div class="alert alert-danger alert-dismissible text-center" style="margin-top:18px;">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+                            <strong>
+                                @TempData["Error"]
+                            </strong>
+                        </div>
+                    </div>
+                }
+                <form class="form-horizontal row" action="../../Upload/UploadData" id="formId" enctype="multipart/form-data" method="post">
+                    @*<div class="form-group col-lg-6"><label for="source">Source:</label><input type="text" class="form-control" placeholder="" /></div>*@
+                    <div class="form-group col-lg-6">
+                        <label class="control-label" for="ID">Upload:</label>
+                        <div class="input-group">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="file" id="inputGroupFile01" placeholder="Upload Excel" aria-describedby="inputGroupFileAddon01" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+                                <label class="custom-file-label" for="inputGroupFile01">Choose Excel file</label>
+                            </div>
+                        </div>
+                       @* <input type="file" class="form-control" name="file" placeholder="Upload Excel" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" />*@
+                    </div>
+
+
+                    <div class="form-group col-lg-12 mb-0 justify-content-end">
+                        <div><button type="submit" class="btn btn-rounded btn-primary">Submit</button></div>
+                    </div>
+                </form>
+
+
+                <div class="row mt-5 mb-5">
+                    <div class="col-12">
+                        <h4 class="text-dark mb-3 d-inline-block">Note:</h4>
+                        <p class="text-dark mb-3 d-inline-block pl-1">Use below ID's while preparing excel</p>
+                    </div>
+                    <div class="table-responsive col-12">
+                        <table id="table1" class="table table-bordered table-striped table-hover table-fw-widget">
+                            <thead class="bg-whisper">
+                                <tr>
+                                    <th class="text-center text-black">Class Id</th>
+
+                                    <th class="text-center text-black">Class Name</th>
+                                    <th class="text-center text-black">Sections</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="gradeX bg-white odd" role="row">
+                                        <td class="text-center sorting_1">@item.ClassId</td>
+
+                                        <td class="text-center sorting_1">@item.ClassName</td>
+                                        @if (item.Sections != null)
+                                        {
+                                            <td class="text-center sorting_1">@Html.Raw(item.Sections.Replace(",", "</br>"))</td>
+                                        }
+                                        else
+                                        {
+                                            <td class="text-center sorting_1">-</td>
+                                        }
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function Submit() {
+        if (confirm("Note(Use below ClassID's Ex. Class1 : 2 , Sections Ex. a,b....)")) {
+            window.location.href = "../../Upload/ExportFile";
+        }
+    }
+</script>

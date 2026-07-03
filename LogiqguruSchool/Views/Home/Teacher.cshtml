@@ -1,0 +1,232 @@
+﻿@model LogiqguruSchool.Models.TBL_M_TEACHERDATA
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@if (Model == null)
+{
+
+    <div class="row mb-5">
+        <h4 class="col-12 card-title mb-3">Add Teacher<hr /></h4>
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/Home/Teacher" class="form" method="post">
+                        <div class="row">
+
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Name:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control form-control-sm" name="TeacherName" placeholder="Enter Full Name" required="" />
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Mobile No:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="number" class="form-control form-control-sm" name="Mobile" placeholder="Enter Mobile Number" required="" />
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Email Address:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="email" class="form-control form-control-sm" placeholder="Enter Email Address" name="EmailId" required="" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Assign Classes:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <select name="assignedclasses" id="multiselect1" class="selectpicker" multiple data-live-search="true">
+                                        <option value="0">Select Classes</option>
+                                        @foreach (var item in ViewBag.Sections)
+                                        {
+                                            <option value="@item.SECTION_ID">@item.ClassName-@item.SECTION_NAME</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            @*<div class="form-group row col-lg-6">
+                                    <div class="col-lg-3 pt-2">
+                                        <label class="control-label">&nbsp;</label>
+                                    </div>
+
+                                </div>*@
+                            @*<div class="form-group row col-lg-6">
+                                    <div class="col-lg-3 pt-2">
+                                        <label class="control-label">Login ID:</label>
+                                    </div>
+                                    <div class="col-lg-9">
+                                        <input type="text" class="form-control form-control-sm" name="TeacheruniqueId" placeholder="Enter Unique Login ID" required="" />
+                                    </div>
+                                </div>*@
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Password:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control form-control-sm" name="Password" placeholder="Enter Password" required="" />
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row pt-2">
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">&nbsp;</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="submit" class="btn btn-success btn-rounded btn-fw" id="submit" value="Save" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div> }
+else
+{
+
+    <div class="row mb-5">
+        <h4 class="col-12 card-title mb-3">Add Teacher<hr /></h4>
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/Home/Teacher" class="form" method="post">
+                        <div class="row">
+
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Name:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control form-control-sm" value="@Model.TeacherName" name="TeacherName" placeholder="Enter Full Name" required="" />
+                                    <input type="hidden" class="form-control form-control-sm" value="@Model.Teacher_Id" name="Teacher_Id" placeholder="Enter Full Name" required="" />
+
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Mobile No:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="number" class="form-control form-control-sm" name="Mobile" value="@Model.Mobile" placeholder="Enter Mobile Number" required="" />
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Email Address:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="email" class="form-control form-control-sm" value="@Model.EmailId" placeholder="Enter Email Address" name="EmailId" required="" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Assign Classes:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <select name="assignedclasses" id="multiselect1" class="selectpicker" multiple data-live-search="true">
+                                        <option value="0">Select Teachers</option>
+                                        @foreach (var item in ViewBag.Sections)
+                                        {
+                                            if (item.Teacher_Id == Model.Teacher_Id)
+                                            {
+                                                <option selected value="@item.SECTION_ID">@item.ClassName-@item.SECTION_NAME</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@item.SECTION_ID">@item.ClassName-@item.SECTION_NAME</option>
+
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            @*<div class="form-group row col-lg-6">
+                                    <div class="col-lg-3 pt-2">
+                                        <label class="control-label">&nbsp;</label>
+                                    </div>
+
+                                </div>*@
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Login ID:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control form-control-sm" value="@Model.TeacheruniqueId" readonly name="TeacheruniqueId" placeholder="Enter Unique Login ID" required="" />
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">Password:</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control form-control-sm" value="@Model.Password" name="Password" placeholder="Enter Password" required="" />
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row pt-2">
+                            <div class="form-group row col-lg-6">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">&nbsp;</label>
+                                </div>
+                                <div class="col-lg-9">
+                                    <input type="submit" class="btn btn-success btn-rounded btn-fw" id="submit" value="Update" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- plugin css for this page -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>*@
+
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">*@
+<link rel="stylesheet" href="~/Content/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.8.1/css/bootstrap-select.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.8.1/js/bootstrap-select.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="~/Content/js/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+<!-- plugin js for this page -->
+<script src="~/Content/js/vendors/datatables.net/jquery.dataTables.js"></script>
+<script src="~/Content/js/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+<!-- End plugin js for this page -->
+<!-- Custom js for this page-->
+<script src="~/Content/js/data-table.js"></script>
+<script type="text/javascript">
+    $(document).ready(function ($) {
+        $("#table1").dataTable();
+    });
+
+</script>
+<style>
+    .bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn) {
+        width: 100%;
+    }
+</style>

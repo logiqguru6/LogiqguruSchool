@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="db_Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="TBL_E_Errorusers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="13" Nullable="false" />
+    <Property Name="StateName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Country" Type="nvarchar" MaxLength="50" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+    <Property Name="ClassId" Type="int" Nullable="false" />
+    <Property Name="City" Type="nvarchar" MaxLength="50" />
+    <Property Name="School" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="IsAssignedtoLogiq" Type="bit" Nullable="false" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="AssignedOn" Type="datetime" />
+    <Property Name="SchoolId" Type="bigint" />
+    <Property Name="SectionId" Type="nvarchar" MaxLength="50" />
+    <Property Name="AdmissionId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Fileid" Type="int" />
+  </EntityType>
+  <EntityType Name="TBL_M_CLASS">
+    <Key>
+      <PropertyRef Name="ClassId" />
+    </Key>
+    <Property Name="ClassId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClassName" Type="nvarchar" MaxLength="10" />
+    <Property Name="CreatedOn" Type="date" Nullable="false" />
+    <Property Name="Status" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TBL_M_EXCEPTIONS">
+    <Key>
+      <PropertyRef Name="EXCEPTION_ID" />
+    </Key>
+    <Property Name="EXCEPTION_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="APP_NAME" Type="nvarchar" MaxLength="50" />
+    <Property Name="METHOD_NAME" Type="nvarchar" MaxLength="50" />
+    <Property Name="DESCRIPTION" Type="nvarchar" MaxLength="500" />
+    <Property Name="MESSAGE" Type="nvarchar" MaxLength="500" />
+    <Property Name="INNER_EXCEPTION" Type="nvarchar" MaxLength="500" />
+    <Property Name="EXCEPTION_DATE" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TBL_M_FILE_INFO">
+    <Key>
+      <PropertyRef Name="File_ID" />
+    </Key>
+    <Property Name="File_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="File_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="File_Path" Type="nvarchar" MaxLength="100" />
+    <Property Name="Rows_Count" Type="int" Nullable="false" />
+    <Property Name="Created_Date" Type="datetime" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TBL_M_SCHOOLDATA">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="School_Id" Type="nvarchar" MaxLength="50" />
+    <Property Name="School_name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="Address" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Incharge_Name" Type="nvarchar" MaxLength="150" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="13" />
+    <Property Name="Email" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Password" Type="nvarchar" MaxLength="50" />
+    <Property Name="School_logo" Type="nvarchar" MaxLength="150" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedOn" Type="datetime" />
+    <Property Name="Country" Type="nvarchar" MaxLength="50" />
+    <Property Name="City" Type="nvarchar" MaxLength="50" />
+    <Property Name="State" Type="nvarchar" MaxLength="50" />
+    <Property Name="Pincode" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="TBL_M_SECTIONS">
+    <Key>
+      <PropertyRef Name="SECTION_ID" />
+    </Key>
+    <Property Name="SECTION_ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CLASSID" Type="bigint" Nullable="false" />
+    <Property Name="SECTION_NAME" Type="nvarchar" MaxLength="50" />
+    <Property Name="IS_ACTIVE" Type="bit" Nullable="false" />
+    <Property Name="CREATEDATE" Type="datetime" />
+    <Property Name="UPDATEDDATE" Type="datetime" />
+    <Property Name="Teacher_Id" Type="bigint" Nullable="false" />
+    <Property Name="School_Id" Type="bigint" />
+  </EntityType>
+  <EntityType Name="TBL_M_TEACHERDATA">
+    <Key>
+      <PropertyRef Name="Teacher_Id" />
+    </Key>
+    <Property Name="Teacher_Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id" Type="bigint" Nullable="false" />
+    <Property Name="TeacheruniqueId" Type="nvarchar" MaxLength="50" />
+    <Property Name="TeacherName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="EmailId" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="Creadteddate" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="13" />
+  </EntityType>
+  <EntityType Name="Tbl_M_UserInfo">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="13" Nullable="false" />
+    <Property Name="StateName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Country" Type="nvarchar" MaxLength="50" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+    <Property Name="ClassId" Type="int" Nullable="false" />
+    <Property Name="City" Type="nvarchar" MaxLength="50" />
+    <Property Name="School" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="IsAssignedtoLogiq" Type="bit" Nullable="false" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="AssignedOn" Type="datetime" />
+    <Property Name="SchoolId" Type="nvarchar" MaxLength="50" />
+    <Property Name="SectionId" Type="nvarchar" MaxLength="50" />
+    <Property Name="AdmissionId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Fileid" Type="int" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'db_Logiqguruschool.dbo.TEMP_USERS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="TEMP_USERS">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="UserName" />
+      <PropertyRef Name="Mobile" />
+      <PropertyRef Name="StateName" />
+      <PropertyRef Name="Country" />
+      <PropertyRef Name="FirstName" />
+      <PropertyRef Name="ClassId" />
+      <PropertyRef Name="City" />
+      <PropertyRef Name="SectionName" />
+    </Key>
+    <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="StateName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Country" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ClassId" Type="bigint" Nullable="false" />
+    <Property Name="City" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="School" Type="nvarchar" MaxLength="100" />
+    <Property Name="SchoolId" Type="bigint" />
+    <Property Name="SectionName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="AdmissionId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Fileid" Type="int" />
+  </EntityType>
+  <EntityContainer Name="db_ModelStoreContainer">
+    <EntitySet Name="TBL_E_Errorusers" EntityType="Self.TBL_E_Errorusers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_M_CLASS" EntityType="Self.TBL_M_CLASS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_M_EXCEPTIONS" EntityType="Self.TBL_M_EXCEPTIONS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_M_FILE_INFO" EntityType="Self.TBL_M_FILE_INFO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_M_SCHOOLDATA" EntityType="Self.TBL_M_SCHOOLDATA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_M_SECTIONS" EntityType="Self.TBL_M_SECTIONS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_M_TEACHERDATA" EntityType="Self.TBL_M_TEACHERDATA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Tbl_M_UserInfo" EntityType="Self.Tbl_M_UserInfo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TEMP_USERS" EntityType="Self.TEMP_USERS" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+[TEMP_USERS].[Id] AS [Id], 
+[TEMP_USERS].[UserName] AS [UserName], 
+[TEMP_USERS].[Mobile] AS [Mobile], 
+[TEMP_USERS].[StateName] AS [StateName], 
+[TEMP_USERS].[Country] AS [Country], 
+[TEMP_USERS].[FirstName] AS [FirstName], 
+[TEMP_USERS].[ClassId] AS [ClassId], 
+[TEMP_USERS].[City] AS [City], 
+[TEMP_USERS].[School] AS [School], 
+[TEMP_USERS].[SchoolId] AS [SchoolId], 
+[TEMP_USERS].[SectionName] AS [SectionName], 
+[TEMP_USERS].[AdmissionId] AS [AdmissionId], 
+[TEMP_USERS].[Fileid] AS [Fileid]
+FROM [dbo].[TEMP_USERS] AS [TEMP_USERS]</DefiningQuery>
+    </EntitySet>
+  </EntityContainer>
+</Schema>

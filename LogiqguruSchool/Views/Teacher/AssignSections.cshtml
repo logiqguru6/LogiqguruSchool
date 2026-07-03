@@ -1,0 +1,173 @@
+﻿@model List<LogiqguruSchool.Models.Chapterdata>
+@{
+    int i = 1;
+    int counter = 1;
+    int curriculumcounter = 1;
+
+    string value = "";
+    string subusername = "";
+
+    Layout = @"~\Views\Shared\_Layout1.cshtml";
+
+}
+<div class="row">
+    <h4 class="col-12 card-title mb-3">Drills<hr /></h4>
+</div>
+@if (Model != null)
+{
+    foreach (var item in Model.GroupBy(x => x.ChapterId).Select(x => x.First()).ToList())
+    {
+        <div class="row mb-4">
+            <div class="col-md-12 grid-margin grid-margin-xl-0 grid-margin-lg-0">
+                <h4 class="text-dark">@item.Chaptername</h4>
+                @foreach (var itemss in ((List<LogiqguruSchool.Models.Tbl_Curriculamworksheets>)ViewBag.Process).Where(x => x.ChapterId == item.ChapterId))
+                {
+
+                    <div class="card mb-3">
+                        <div>
+                            <div class="card-body clearfix">
+                                <div class="float-left d-flex">
+                                    <h6 class="mb-0 pt-2 text-black-50">@item.Chaptername</h6>
+                                    @if (itemss.Examtype == 1)
+                                    {
+                                        <p class="pl-5 pt-2 text-warning h6">Drill 1</p>
+                                    }
+                                    @if (itemss.Examtype == 2)
+                                    {
+                                        <p class="pl-5 pt-2 text-warning h6">Drill 2</p>
+
+                                    }
+                                    @if (itemss.Examtype == 3)
+                                    {
+                                        <p class="pl-5 pt-2 text-warning h6">Drill 3</p>
+
+                                    }
+                                    @if (itemss.Examtype == 4)//assessments
+                                    {
+                                        <p class="pl-5 pt-2 text-warning h6">Assessment</p>
+
+                                    }
+                                    @if (itemss.Examtype == 5)//assessments
+                                    {
+                                        <p class="pl-5 pt-2 text-warning h6">Critical Booster-@curriculumcounter</p>
+                                        curriculumcounter++;
+                                    }
+                                    @if (itemss.Examtype == 6)//assessments
+                                    {
+                                        <p class="pl-5 pt-2 text-warning h6">Final Assessment</p>
+
+                                    }
+
+
+
+
+                                </div>
+                                @if (@itemss.Accessgranteddate == null)
+                                {
+                                    <div class="d-xl-flex justify-content-between align-items-center float-right">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="padding: 0 3px;"><i class="mdi mdi-calendar pr-2 pl-2"></i></span>
+                                            </div>
+                                            <input type="text" class="form-control form-control-sm datepicker" placeholder="Assign Date" id="datepicker-@item.ChapterId-@itemss.Examtype" /> &nbsp;&nbsp;&nbsp;&nbsp;
+                                        </div>
+
+                                        <a href="javascript:;" class="btn btn-solid btn-primary btn-block" onclick="Assignthisdrill(@item.ChapterId,@itemss.Examtype,@Request.QueryString["sectionid"])"><i class="mdi mdi-check"></i> Assign Drill</a>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="d-xl-flex justify-content-between align-items-center float-right">
+
+
+                                        <p class="pl-5 pt-2 text-success h6">@itemss.Accessgranteddate</p>
+
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                }
+                <div class="space">&nbsp;</div>
+
+
+            </div>
+
+
+        </div>
+    }
+}
+else
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <label>No user to assign Worksheets</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+}
+
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+    $(function ($) {
+        $(".datepicker").datepicker();
+    });
+    function Assignthisdrill(chapterid, examtype, sectionid) {
+        if ($('#datepicker-' + chapterid + '-' + examtype + '').val() != "") {
+            $.ajax({
+                url: "../../Teacher/Assigndate?chapterid=" + chapterid + "&examtype=" + examtype + "&sectionid=" + sectionid + "&date=" + $('#datepicker-' + chapterid + '-' + examtype + '').val(),
+                success: function (result) {
+                    window.location.reload();
+                }
+            })
+        }
+    }
+</script>
+<style>
+    .input-group-text {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        padding: .375rem .75rem;
+        margin-bottom: 0;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        text-align: center;
+        white-space: nowrap;
+        background-color: #e9ecef;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+    }
+
+    .input-group > .custom-file, .input-group > .custom-select, .input-group > .form-control {
+        position: relative;
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        width: 1%;
+        margin-bottom: 0;
+    }
+</style>
+
+
+
+
+
+
+
+
+

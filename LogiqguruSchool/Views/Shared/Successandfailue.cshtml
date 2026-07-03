@@ -1,0 +1,29 @@
+﻿@if (TempData["Success"] != null)
+{
+    <div class="clearfix">
+        <div class="alert alert-fill-success" role="alert">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+            <strong>
+                <i class="mdi mdi-alert-circle"></i>  @TempData["Success"]
+            </strong>
+        </div>
+    </div>
+}
+<!-- success message ends -->
+<!-- error message -->
+@if (TempData["Error"] != null)
+{
+
+    <div class="clearfix">
+        <div class="alert alert-fill-danger">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+            <strong>
+                <i class="mdi mdi-alert-circle"></i> @TempData["Error"]
+            </strong>
+        </div>
+    </div>
+}
+<script src="~/Scripts/jquery-3.3.1.min.js" ></script>
+<script type="text/javascript">
+    setTimeout(function () { $('.alert').hide(); }, 5000);
+</script>

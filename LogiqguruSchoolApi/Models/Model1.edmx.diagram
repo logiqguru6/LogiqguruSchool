@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d07ebb04610946d1b7c23981d2012f98" Name="Diagram1">
+        <EntityTypeShape EntityType="db_Model.TBL_M_CLASS" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Model.TBL_M_SECTIONS" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Model.TBL_M_TEACHERDATA" Width="1.5" PointX="4.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Model.TBL_M_SCHOOLDATA" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="db_Model.TBL_M_FILE_INFO" Width="1.5" PointX="7.375" PointY="0.75" />
+        <EntityTypeShape EntityType="db_Model.TBL_E_Errorusers" Width="1.5" PointX="0.75" PointY="8.75" />
+        <EntityTypeShape EntityType="db_Model.Tbl_M_UserInfo" Width="1.5" PointX="7.375" PointY="3.75" />
+        <EntityTypeShape EntityType="db_Model.TEMP_USERS" Width="1.5" PointX="9.375" PointY="0.75" />
+        <EntityTypeShape EntityType="db_Model.TBL_M_EXCEPTIONS" Width="1.5" PointX="3.375" PointY="8.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

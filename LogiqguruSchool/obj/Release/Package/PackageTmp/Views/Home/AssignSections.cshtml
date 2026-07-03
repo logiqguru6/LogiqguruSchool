@@ -1,0 +1,212 @@
+﻿@model List<LogiqguruSchool.Models.TBL_M_SECTIONS>
+
+@{
+    ViewBag.Title = "AssignSections";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int i = 0;
+}
+@if (Model.Count() == 0)
+{
+    <div class="row">
+        <h4 class="col-12 card-title mb-3">Add Classes and Sections</h4>
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <form action="../../Home/Assignsections  " class="form" method="post">
+                        <div class="row">
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label">Classes:</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <select name="ClassId" id="state" class="form-control form-control-sm">
+                                        <option value="0">Select Class</option>
+                                        @foreach (var itm in ViewBag.Classes)
+                                        {
+                                            if (itm.ClassId == Convert.ToInt64(Request.QueryString["classid"]))
+                                            {
+                                                <option selected value="@itm.ClassId">@itm.ClassName</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@itm.ClassId">@itm.ClassName</option>
+                                            }
+                                        }
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label">No.of Sections:</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <input type="text" class="form-control form-control-sm" onkeyup="Getsections(this.value)" placeholder="Enter No.of Sections" required="" />
+                                </div>
+                            </div>
+                            @*<div class="form-group row col-lg-2">
+                                    <div class="col-lg-3 pt-2">
+                                        <label class="control-label">&nbsp;</label>
+                                    </div>
+                                    <div class="col-lg-9">
+                                        <button type="button" class="btn btn-success btn-rounded btn-fw"><i class="mdi mdi-plus"></i> Add</button>
+                                    </div>
+                                </div>*@
+                            <div class="form-group row col-lg-5" id="divsectioncontent">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label"></label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <input type="text" class="form-control form-control-sm" name="" placeholder="" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label"></label>
+                                </div>
+
+                            </div>
+                            <div class="form-group row col-lg-2">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">&nbsp;</label>
+                                </div>
+
+                            </div>
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label"></label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <input type="submit" class="btn btn-primary" value="Submit" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        <h4 class="col-12 card-title mb-3">Add Classes and Sections</h4>
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <form action="../../Home/EditAssignsections  " class="form" method="post">
+                        <div class="row">
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label">Classes:</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <select name="ClassId" id="state" class="form-control form-control-sm">
+                                        <option value="0">Select Class</option>
+                                        @foreach (var itm in ViewBag.Classes)
+                                        {
+                                            if (itm.ClassId == Convert.ToInt64(Request.QueryString["classid"]))
+                                            {
+                                                <option selected value="@itm.ClassId">@itm.ClassName</option>
+                                            }
+                                            @*else
+                                                {
+                                                    <option value="@itm.ClassId">@itm.ClassName</option>
+                                                }*@
+                                        }
+
+                                    </select>
+                                </div>
+                            </div>
+                            @*<div class="form-group row col-lg-5">
+                                    <div class="col-lg-4 pt-2">
+                                        <label class="control-label">No.of Sections:</label>
+                                    </div>
+                                    <div class="col-lg-8">
+
+                                        <input type="text" value="" class="form-control form-control-sm" onkeyup="Getsections(this.value)" placeholder="Enter No.of Sections" required="" />
+                                    </div>
+                                </div>*@
+                            @*<div class="form-group row col-lg-2">
+                                    <div class="col-lg-3 pt-2">
+                                        <label class="control-label">&nbsp;</label>
+                                    </div>
+                                    <div class="col-lg-9">
+                                        <button type="button" class="btn btn-success btn-rounded btn-fw"><i class="mdi mdi-plus"></i> Add</button>
+                                    </div>
+                                </div>*@
+                            <div class="form-group row col-lg-5" id="divsectioncontent">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label"></label>
+                                </div>
+                                @foreach (var item in Model)
+                                {
+                                    <div class="col-lg-8">
+                                        <input type="hidden" class="form-control form-control-sm" required name="sections[@i].SECTION_ID" value="@item.SECTION_ID" placeholder="" />
+                                        <input type="text" class="form-control form-control-sm" required name="sections[@i].SECTION_NAME" value="@item.SECTION_NAME" placeholder="" />
+                                    </div>
+                                    i++;
+                                }
+                                <input type="button" onclick="addsectionbox(@i)" value="Add" />
+                            </div>
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label"></label>
+                                </div>
+                            </div>
+                            <div class="form-group row col-lg-2">
+                                <div class="col-lg-3 pt-2">
+                                    <label class="control-label">&nbsp;</label>
+                                </div>
+
+                            </div>
+                            <div class="form-group row col-lg-5">
+                                <div class="col-lg-4 pt-2">
+                                    <label class="control-label"></label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <input type="submit" class="btn btn-primary" value="Submit" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+<script>
+    function Getsections(value) {
+        if (value == "") {
+            alert()
+        }
+        $.ajax({
+
+            url: '../../Home/Getchaptersections?NoOfSections=' + value,
+            type: 'GET',
+            success: function (response) {
+                $('#divsectioncontent').html(response);
+                $(".pre-loader").hide();
+
+            }
+        });
+    }
+    var currentValue = 0;
+    function addsectionbox(value) {
+        if (currentValue == 0) {
+            currentValue = value;
+            $('#divsectioncontent').append('<input type="hidden" class="form-control form-control-sm" name="sections[' + value + '].SECTION_ID" value="0" placeholder="" />                                        <input type="text" required class="form-control form-control-sm" name="sections[' + value + '].SECTION_NAME" placeholder="Enter section name" />');
+        }
+        else {
+            currentValue = currentValue + 1;
+
+            $('#divsectioncontent').append('<input type="hidden" class="form-control form-control-sm" name="sections[' + currentValue + '].SECTION_ID" value="0" placeholder="" />                                        <input type="text" required class="form-control form-control-sm" name="sections[' + currentValue + '].SECTION_NAME" placeholder="Enter section name" />');
+
+        }
+    }
+</script>
+

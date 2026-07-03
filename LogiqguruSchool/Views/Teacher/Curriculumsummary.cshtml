@@ -1,0 +1,649 @@
+﻿
+
+@model List<LogiqguruSchool.Models.Questionscurriculum>
+@{
+    int counter = 1;
+    int counter2 = 1;
+    Layout = null;
+
+    decimal correct = Model.Where(x => x.IsCorrect == true).Count();
+    decimal total = Model.Count();
+    int percentage = (int)((correct / total) * 100);
+    Layout = @"~\Views\Shared\_Layout1.cshtml";
+
+}
+
+@*<script src="~/Scripts/Custom.js"></script>*@
+<script>
+    $(window).scroll(function () {
+        if ($(window).scrollTop() > 530) {
+            $(".bg-github").addClass('sticky');
+            $(document).ready(function () {
+                $('.table > tbody > tr > td:first-child').css({ 'width': '118px' });
+                $('.table > tbody > tr > td:nth-child(2)').css({ 'width': '726px' });
+                $('.table > tbody > tr >td:nth-child(3)').css({ 'width': '115px' });
+                $('.table > tbody > tr > td:last-child').css({ 'width': '136px' });
+            })
+        } else {
+            $(".bg-github").removeClass('sticky');
+        }
+    });
+</script>
+<div class="js-container"></div>
+
+<div class="col-12">
+    <div class="justify-content-center bgi-size-cover bgi-no-repeat mt-2 py-8 px-8 py-md-27 px-md-0 box-shadow mt-sm-5">
+        <img data-src="/Content/images/waves.svg" style="position:absolute;bottom:-10%;left:0%;right:undefined%;margin-top:undefined%;margin-bottom:undefined%;margin-left:undefined%;margin-right:undefined%;height:undefinedrem;/* width: 200px; */opacity:undefined%;/*z-index: 1;*/opacity: 0.5;" class="hidden lg:flex lazyloaded" alt="shape" src="/Content/images/waves.svg">
+        <img data-src="/Content/images/small-waves.svg" style="position:absolute;top: 37%;bottom:undefined%;left:30%;right:undefined%;margin-top:undefined%;margin-bottom:undefined%;margin-left:undefined%;margin-right:undefined%;height:2rem;width:undefinedrem;opacity:25%;z-index:1;" class="hidden lg:flex ls-is-cached lazyloaded" alt="shape" src="/Content/images/small-waves.svg">
+        <img data-src="/Content/images/small-waves.svg" style="position:absolute;top: 67%;bottom:undefined%;right: 10%;right:undefined%;margin-top:undefined%;margin-bottom:undefined%;margin-left:undefined%;margin-right:undefined%;height:2rem;width:undefinedrem;opacity:25%;z-index:1;" class="hidden lg:flex ls-is-cached lazyloaded" alt="shape" src="/Content/images/small-waves.svg">
+
+
+        <div class="col-md-11 mx-auto">
+            <div class="d-flex justify-content-between pb-10 pb-md-20 flex-column flex-md-row">
+                <div class="col-xl-4 text-white d-flex flex-column align-items-md-center opacity-70 pt-4 mt-3 set-mobi">
+                   
+                        <img src="~/Content/images/child-icon.png" alt="profile" class="img-lg rounded-circle mb-3">
+
+
+                </div>
+                <div class="col-xl-4 d-flex flex-column align-items-md-center px-0 pt-5 mt-2">
+                    <div class="custom-fieldset  bg-transparent box-shadow-white pl-3 pr-3 border-0">
+                        <div class="clearfix text-center pt-1">
+                            <label class="bg-white border-dark center-block ml-2 mb-0 pt-1 pb-2 w-70 pl-3" style="border-radius:0.25rem;font-size:16px;">Accuracy</label>
+                        </div>
+                        <div class="d-lg-flex align-items-center text-dark">
+                            <i class="mdi mdi-chart-areaspline mr-3 mdi-36px text-white"></i>
+                            <div>
+                                <h2 class="mb-0 mt-2 mt-sm-0 h1 text-success font-weight-bolder display-3">@percentage %</h2>
+                            </div>
+                        </div>
+                        <div class="progress progress-md">
+                            <div class="progress-bar bg-success" style="width:@percentage%" role="progressbar" aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 d-flex flex-column align-items-md-end px-0 pt-4  set-mobi">
+
+                    <div class="text-white text-center pt-3">
+                        <div class="row">
+                            <div class="col-lg-4 pl-4 pt-1">
+                                <img src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjUxMXB0 IiB2aWV3Qm94PSIwIC0xMiA1MTEuOTYwMDcgNTExIiB3aWR0aD0iNTExcHQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0ibTE5NS44NjcxODggMjE0LjU3ODEyNSAyNy45MDYyNSA1NC40ODgyODFjMjEuMDU0Njg3IDQxLjEwNTQ2OSAxMDEuNDk2MDkzIDQxLjk2ODc1IDE3OS42NzU3ODEgMS45Mjk2ODggNzguMTc1NzgxLTQwLjAzOTA2MyAxMjQuNDg0Mzc1LTEwNS44MjAzMTMgMTAzLjQyOTY4Ny0xNDYuOTI1NzgybC0yNy45MDYyNS01NC40ODgyODF6bTAgMCIgZmlsbD0iI2ZmYjYwMCIvPjxwYXRoIGQ9Im0xOTUuODY3MTg4IDIxNC41ODIwMzEgMjcuOTA2MjUgNTQuNDg4MjgxYzIwLjIzNDM3NCAzOS41MDM5MDcgOTUuMzIwMzEyIDQxLjgzNTkzOCAxNzAuNTMxMjUgNi40MTc5NjktOC4yNS00MC4xNDQ1MzEtMjQuNzUzOTA3LTcyLjU4NTkzNy0zNy44OTQ1MzItOTYuMzI0MjE5LTYuNDY0ODQ0LTExLjY3OTY4Ny04Ljc5Njg3NS0yOC41NzQyMTgtNi41MDM5MDYtNDMuNDc2NTYyem0wIDAiIGZpbGw9IiNmZjlkMDAiLz48cGF0aCBkPSJtNDc5LjAwMzkwNiA2OS41NjY0MDZjLTIxLjA1NDY4Ny00MS4xMDkzNzUtMTAxLjUtNDEuOTY4NzUtMTc5LjY4MzU5NC0xLjkyNTc4MS03OC4xNzk2ODcgNDAuMDQyOTY5LTEyNC40OTIxODcgMTA1LjgyODEyNS0xMDMuNDM3NSAxNDYuOTM3NSAyMS4wNTQ2ODggNDEuMTA5Mzc1IDEwMS41MDM5MDcgNDEuOTY4NzUgMTc5LjY4MzU5NCAxLjkyNTc4MSA3OC4xODM1OTQtNDAuMDQyOTY4IDEyNC40OTIxODgtMTA1LjgyODEyNSAxMDMuNDM3NS0xNDYuOTM3NXptMCAwIiBmaWxsPSIjZmZjZDAwIi8+PHBhdGggZD0ibTM1Ni40MTAxNTYgMTc5LjE2MDE1NmMtOS4zOTQ1MzEtMTYuOTcyNjU2LTEwLjA2MjUtNDQuOTY0ODQ0LS40ODQzNzUtNjEuODM1OTM3IDE0Ljk3MjY1Ny0yNi4zNzUgMTkuNTE1NjI1LTU1LjY3OTY4OCAyMC42MzY3MTktNzYuMjEwOTM4LTI0LjQ0OTIxOSA0LjI0MjE4OC01MC45ODA0NjkgMTMuMDc4MTI1LTc3LjI2MTcxOSAyNi41MzkwNjMtNzguMTc1NzgxIDQwLjAzOTA2Mi0xMjQuNDg0Mzc1IDEwNS44MjAzMTItMTAzLjQyOTY4NyAxNDYuOTI5Njg3IDIxLjAyMzQzNyA0MS4wNTA3ODEgMTAxLjI5Mjk2OCA0MS45NjQ4NDQgMTc5LjM3NSAyLjA3ODEyNS02LjI1LTE0LjIxODc1LTEyLjg4NjcxOS0yNi43NTM5MDYtMTguODM1OTM4LTM3LjV6bTAgMCIgZmlsbD0iI2ZmYjYwMCIvPjxwYXRoIGQ9Im0zMTguNDI5Njg4IDEwNWMtMzMuMDM5MDYzIDE2LjkyNTc4MS05OC40MjE4NzYgNjQuNjUyMzQ0LTg1LjIxMDkzOCA5MC40NDkyMTkgMTMuMjEwOTM4IDI1Ljc5Mjk2OSA4NS4zMzk4NDQgMy4wOTc2NTYgMTIzLjE5MTQwNi0xNi4yODkwNjMgMzcuODU1NDY5LTE5LjM5MDYyNSA5OC40MjU3ODItNjQuNjUyMzQ0IDg1LjIxNDg0NC05MC40NDkyMTgtMTMuMjE0ODQ0LTI1Ljc5Njg3Ni05MC4xNTIzNDQtLjYzMjgxMy0xMjMuMTk1MzEyIDE2LjI4OTA2MnptMCAwIiBmaWxsPSIjZmZkZTU1Ii8+PHBhdGggZD0ibTM1NS45MjU3ODEgMTE3LjMyMDMxMmM1LjkxNzk2OS0xMC40MjU3ODEgMTAuMjEwOTM4LTIxLjMxNjQwNiAxMy4zMDQ2ODgtMzEuOTM3NS0xOS4zMzU5MzggNS41NjI1LTM4LjIzODI4MSAxMy4xODc1LTUwLjgwMDc4MSAxOS42MTcxODgtMzMuMDM5MDYzIDE2LjkyNTc4MS05OC40MjE4NzYgNjQuNjUyMzQ0LTg1LjIxMDkzOCA5MC40NDkyMTkgMTMuMjEwOTM4IDI1Ljc5Mjk2OSA4NS4zMzk4NDQgMy4wOTc2NTYgMTIzLjE5MTQwNi0xNi4yODkwNjMtOS4zOTQ1MzEtMTYuOTc2NTYyLTEwLjA2MjUtNDQuOTY4NzUtLjQ4NDM3NS02MS44Mzk4NDR6bTAgMCIgZmlsbD0iI2ZmY2QwMCIvPjxwYXRoIGQ9Im02LjkxMDE1NiA0MDEuOTE0MDYyIDI3LjkwNjI1IDU0LjQ4ODI4MmMyMS4wNTA3ODIgNDEuMTA1NDY4IDEwMS40OTYwOTQgNDEuOTY4NzUgMTc5LjY3MTg3NSAxLjkyOTY4NyA3OC4xNzk2ODgtNDAuMDM5MDYyIDEyNC40ODgyODEtMTA1LjgyMDMxMiAxMDMuNDMzNTk0LTE0Ni45MjU3ODFsLTI3LjkwNjI1LTU0LjQ4ODI4MXptMCAwIiBmaWxsPSIjZmZjZDAwIi8+PHBhdGggZD0ibTMyMi44Nzg5MDYgMzI5LjY2Nzk2OWMtLjQzNzUtNi40Njg3NS0yLjA1MDc4MS0xMi42MDE1NjMtNC45NTMxMjUtMTguMjYxNzE5bC0yNy45MDYyNS01NC40ODgyODEtMTc0LjU0Njg3NSA4OS4zOTg0MzdjNTAuMzU5Mzc1IDkuNjQ0NTMyIDExOS40MTc5NjkgMTAuMjc3MzQ0IDIwNy40MDYyNS0xNi42NDg0Mzd6bTAgMCIgZmlsbD0iI2ZmYjYwMCIvPjxwYXRoIGQ9Im0yOTAuMDQyOTY5IDI1Ni45MTc5NjljLTIxLjA1NDY4OC00MS4xMDU0NjktMTAxLjUtNDEuOTY4NzUtMTc5LjY4MzU5NC0xLjkyNTc4MS03OC4xNzk2ODcgNDAuMDQyOTY4LTEyNC40ODgyODEgMTA1LjgzMjAzMS0xMDMuNDMzNTk0IDE0Ni45Mzc1IDIxLjA1NDY4OCA0MS4xMDkzNzQgMTAxLjUgNDEuOTcyNjU2IDE3OS42ODM1OTQgMS45Mjk2ODcgNzguMTc5Njg3LTQwLjA0Njg3NSAxMjQuNDg4MjgxLTEwNS44MzIwMzEgMTAzLjQzMzU5NC0xNDYuOTQxNDA2em0wIDAiIGZpbGw9IiNmZmRlNTUiLz48cGF0aCBkPSJtMTEwLjM0Mzc1IDI1NC45ODgyODFjLTMzLjAxOTUzMSAxNi45MTAxNTctNjAuMzU1NDY5IDM4LjQxNDA2My03OS4zMzIwMzEgNjAuNzE0ODQ0IDMyLjYwNTQ2OSAxOS4yMDMxMjUgMTEwLjM1MTU2MiA1Mi4xNDg0MzcgMjM0LjA1NDY4NyAyOC40MTQwNjMgMjYuNTYyNS0zMC43ODUxNTcgMzcuMjM4MjgyLTYzLjIwMzEyNiAyNC45NDkyMTktODcuMTk5MjE5LTIxLjA1MDc4MS00MS4xMDU0NjktMTAxLjQ5NjA5NC00MS45NzI2NTctMTc5LjY3MTg3NS0xLjkyOTY4OHptMCAwIiBmaWxsPSIjZmZjZDAwIi8+PHBhdGggZD0ibTEyOS40NzI2NTYgMjkyLjMzOTg0NGMtMzMuMDQyOTY4IDE2LjkyMTg3NS05OC40MjE4NzUgNjQuNjUyMzQ0LTg1LjIxMDkzNyA5MC40NDUzMTIgMTMuMjEwOTM3IDI1Ljc5Mjk2OSA4NS4zMzU5MzcgMy4wOTc2NTYgMTIzLjE5MTQwNi0xNi4yODkwNjIgMzcuODU1NDY5LTE5LjM4NjcxOSA5OC40MjE4NzUtNjQuNjUyMzQ0IDg1LjIxMDkzNy05MC40NDkyMTktMTMuMjEwOTM3LTI1Ljc5Mjk2OS05MC4xNDg0MzctLjYzMjgxMy0xMjMuMTkxNDA2IDE2LjI5Mjk2OXptMCAwIiBmaWxsPSIjZmZlYjk5Ii8+PHBhdGggZD0ibTUuMDM5MDYyIDE3Ni44OTA2MjUgMjcuOTA2MjUgNTQuNDg4MjgxYzIxLjA1NDY4OCA0MS4xMDU0NjkgMTAxLjQ5NjA5NCA0MS45Njg3NSAxNzkuNjc1NzgyIDEuOTI5Njg4IDc4LjE3NTc4MS00MC4wMzkwNjMgMTI0LjQ4NDM3NS0xMDUuODIwMzEzIDEwMy40Mjk2ODctMTQ2LjkyOTY4OGwtMjcuOTA2MjUtNTQuNDg0Mzc1em0wIDAiIGZpbGw9IiNmZmRlNTUiLz48cGF0aCBkPSJtMjg4LjE2NDA2MiAzMS44ODI4MTJjLTIxLjA1NDY4Ny00MS4xMDU0NjgtMTAxLjUwMzkwNi00MS45Njg3NS0xNzkuNjgzNTkzLTEuOTI1NzgxLTc4LjE4MzU5NCA0MC4wNDI5NjktMTI0LjQ5MjE4OCAxMDUuODMyMDMxLTEwMy40Mzc1IDE0Ni45Mzc1IDIxLjA1NDY4NyA0MS4xMDkzNzUgMTAxLjUwMzkwNiA0MS45NzI2NTcgMTc5LjY4MzU5MyAxLjkyOTY4OCA3OC4xODM1OTQtNDAuMDQ2ODc1IDEyNC40OTIxODgtMTA1LjgzMjAzMSAxMDMuNDM3NS0xNDYuOTQxNDA3em0wIDAiIGZpbGw9IiNmZmViOTkiLz48cGF0aCBkPSJtMTI3LjYwMTU2MiA2Ny4zMTI1Yy0zMy4wNDI5NjggMTYuOTIxODc1LTk4LjQyMTg3NCA2NC42NTIzNDQtODUuMjEwOTM3IDkwLjQ0NTMxMiAxMy4yMTA5MzcgMjUuNzk2ODc2IDg1LjMzNTkzNyAzLjA5NzY1NyAxMjMuMTkxNDA2LTE2LjI4OTA2MnM5OC40MjE4NzUtNjQuNjUyMzQ0IDg1LjIxMDkzOC05MC40NDUzMTJjLTEzLjIxMDkzOC0yNS43OTY4NzYtOTAuMTQ4NDM4LS42MzI4MTMtMTIzLjE5MTQwNyAxNi4yODkwNjJ6bTAgMCIgZmlsbD0iI2ZmZjVjYSIvPjxwYXRoIGQ9Im0xMjkuNDcyNjU2IDI5Mi4zMzk4NDRjLTE2LjM5ODQzNyA4LjM5NDUzMS00MC43NjU2MjUgMjQuMzg2NzE4LTU5LjUzMTI1IDQxLjUxMTcxOCAyOS4yNSAxMC42NzE4NzYgNjkuODYzMjgyIDE5Ljc1IDEyMS45NjQ4NDQgMTguNDA2MjUgMzQuNTE5NTMxLTIyLjMzOTg0MyA3MS4zNDc2NTYtNTUuNTM1MTU2IDYwLjc1NzgxMi03Ni4yMTA5MzctMTMuMjEwOTM3LTI1Ljc5Mjk2OS05MC4xNDg0MzctLjYzMjgxMy0xMjMuMTkxNDA2IDE2LjI5Mjk2OXptMCAwIiBmaWxsPSIjZmZkZTU1Ii8+PGcgZmlsbD0iIzU3NTY1YyI+PHBhdGggZD0ibTIwNS4zOTQ1MzEgODQuNDM3NWMtMy43NDIxODcgMi4wNTA3ODEtOC40Mzc1LjY3OTY4OC0xMC40ODgyODEtMy4wNjI1bC02LjE2NDA2Mi0xMS4yNDYwOTRjLTIuMDUwNzgyLTMuNzQyMTg3LS42Nzk2ODgtOC40NDE0MDYgMy4wNjI1LTEwLjQ5MjE4NyAzLjc0MjE4Ny0yLjA1MDc4MSA4LjQzNzUtLjY3OTY4OCAxMC40ODgyODEgMy4wNjI1bDYuMTY0MDYyIDExLjI0NjA5M2MyLjA1MDc4MSAzLjc0NjA5NC42Nzk2ODggOC40NDE0MDctMy4wNjI1IDEwLjQ5MjE4OHptMCAwIi8+PHBhdGggZD0ibTkzLjcyNjU2MiAxNDUuNjQwNjI1Yy0zLjc0MjE4NyAyLjA1NDY4Ny04LjQzNzUuNjgzNTk0LTEwLjQ4ODI4MS0zLjA1ODU5NGwtNi4xNjc5NjktMTEuMjVjLTIuMDUwNzgxLTMuNzQyMTg3LS42Nzk2ODctOC40Mzc1IDMuMDYyNS0xMC40ODgyODEgMy43NDIxODgtMi4wNTA3ODEgOC40Mzc1LS42Nzk2ODggMTAuNDkyMTg4IDMuMDYyNWw2LjE2NDA2MiAxMS4yNDYwOTRjMi4wNTA3ODIgMy43NDIxODcuNjc5Njg4IDguNDM3NS0zLjA2MjUgMTAuNDg4Mjgxem0wIDAiLz48cGF0aCBkPSJtMTQ2Ljc2NTYyNSA5OC45NTcwMzFjLS4yOTY4NzUgMy4wNjI1LTIuMzYzMjgxIDQuNTQyOTY5LTMuMjU3ODEzIDUuMDM1MTU3LS44OTg0MzcuNDkyMTg3LTMuMjgxMjUgMS40ODA0NjgtNS45OTYwOTMuMDM5MDYyLTMuNzY5NTMxLTItOC40NDkyMTktLjU3MDMxMi0xMC40NDkyMTkgMy4xOTkyMTktMi4wMDM5MDYgMy43Njk1MzEtLjU3MDMxMiA4LjQ0NTMxMiAzLjE5OTIxOSAxMC40NDkyMTkgNi40OTYwOTMgMy40NDkyMTggMTQuMjIyNjU2IDMuMzk4NDM3IDIwLjY3MTg3NS0uMTM2NzE5IDYuNDQ5MjE4LTMuNTM1MTU3IDEwLjY0ODQzNy0xMC4wMTk1MzEgMTEuMjM0Mzc1LTE3LjM1MTU2My4zMzk4NDMtNC4yNTM5MDYtMi44MzIwMzEtNy45NzY1NjItNy4wODU5MzgtOC4zMTY0MDYtMS41NTg1OTMtLjEyNS03LjY5OTIxOS43MDMxMjUtOC4zMTY0MDYgNy4wODIwMzF6bTAgMCIvPjwvZz48L3N2Zz4=" width="70" class="float-left" />
+                            </div>
+                            <div class="col-lg-8 pt-2">
+                                <span class="">Earned Coins</span>
+                                <span class="d-block coins-wrap text-success">@Model.FirstOrDefault().TotalCoins</span>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+
+                            <div class="col-lg-8 mx-auto">
+                                @if (ViewBag.badges != null)
+                                {
+                                    foreach (var item in ViewBag.badges)
+                                    {
+                                        <label>You got <strong class="h3 text-success">@item.Diamondstobeawarded</strong> badge </label>
+                                        <span class="badge-wrap text-dark pr-2 pl-2"><img src="@item.Image" alt="image" width="25" /> @item.BadgeName</span>
+
+                                        @*<span class="d-block badge-wrap text-dark">Badge</span>*@ //item.Diamondstobeawarded item.Image
+                                    }
+                                }
+                                @*<span class="d-block badges-wrap text-success">5</span>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-bottom w-100 opacity-20 mt-5 pt-2 align-items-md-center text-center">
+                <p class="text-white"><small>Your Answers</small></p>
+                @foreach (var item in Model)
+                {
+                    if (item.IsCorrect == true)
+                    {
+                        <label class="badge badge-rounded badge-pill badge-success">@counter</label><span>&nbsp;</span>
+                    }
+                    else
+                    {
+                        <label class="badge badge-rounded badge-pill badge-warning text-white">@counter</label><span>&nbsp;</span>
+                    }
+                    counter++;
+                }
+
+            </div>
+            <div class="d-flex justify-content-between text-white pt-4">
+                <div class="d-flex flex-column flex-root">
+                    <span class="font-weight-bolder mb-2r h3">Total Questions</span>
+                    <span class="opacity-70 badge badge-pill badge-outline-primary bg-primary text-white font-weight-bolder"><span class="h4">@Model.Count()</span></span>
+                </div>
+                <div class="d-flex flex-column flex-root">
+                    <span class="font-weight-bolder mb-2 h3">Wrong Answers</span>
+                    <span class="opacity-70 badge badge-pill badge-outline-info bg-warning text-white font-weight-bolder"><span class="h4">@Model.Where(x => x.IsCorrect == false).Count()</span></span>
+                </div>
+                <div class="d-flex flex-column flex-root">
+                    <span class="font-weight-bolder mb-2 h3">Correct Answers</span>
+                    <span class="opacity-70 badge badge-pill badge-outline-success bg-success text-white font-weight-bolder"><span class="h4">@Model.Where(x => x.IsCorrect == true).Count()</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="p-3 mb-3">
+    <div class="table-responsive pt-3">
+        <table class="table table-bordered bg-white box-shadow">
+            <thead class="bg-github">
+                <tr>
+                    <th class="text-center text-white" width="50">Question No.</th>
+                    <th class="text-center text-white">Question Description</th>
+                    <th class="text-center text-white">Correct answer %</th>
+                    <th class="text-center text-white">Attempted Answer</th>
+
+                    <th class="text-center text-white">Your Answer</th>
+                    <th class="text-center text-white">Correct Answer</th>
+                    <th class="text-center text-white">Report</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var itemdata in Model)
+                {
+                    if (itemdata.CloneQ_Id == null)
+                    {
+                        <tr>
+                            <td class="text-center py-0">@counter2</td>
+                            <td class="text-center py-0">@Html.Raw(itemdata.Question)</td>
+                            <td class="text-center py-0">@String.Format("{0:0.00}", itemdata.TotalValue)</td>
+                            <td class="text-center py-0">
+                                @if (itemdata.Wronganswergivenbyuser == null)
+                                {
+                                    <span class="text-success h4"> -</span>
+
+                                }
+                                else
+                                {
+                                    <span class="text-warning h4"><i class="mdi mdi-close-circle"></i> @itemdata.Wronganswergivenbyuser</span>
+
+                                }
+                            </td>
+                            <td class="text-center py-0">
+                                @if (itemdata.Answergivenbyuser == itemdata.Answer)
+                                {
+                                    <span class="text-success h4"><i class="mdi mdi-check-circle"></i> @itemdata.Answergivenbyuser</span>
+
+                                }
+                                else
+                                {
+                                    <span class="text-danger h4"><i class="mdi mdi-close-circle"></i> @itemdata.Answergivenbyuser</span>
+
+                                }
+                            </td>
+                            <td class="text-center font-weight-bolder text-success py-0"><span class=" h4"><i class="mdi mdi-check-circle"></i>@itemdata.Answer</span></td>
+                            <td>
+                                <a href="javascript:;" onclick="showreportpopup(@itemdata.Q_Id)" class="text-warning h6 float-right pr-2"><i class="fa fa-edit"></i> Report</a>
+                            </td>
+                        </tr>
+                        <tr id="show-div-@itemdata.Q_Id" style="display:table-row;">
+                            <td colspan="7">
+                                <div class="col-12 grid-margin stretch-card">
+                                    <div class="card box-shadow pl-4 pr-4 pt-2 pb-4 anim">
+                                        <div class="card-body pb-0">
+                                            <div class="form-group mb-4">
+                                                <h6>Question:</h6>
+                                                <h3 class="text-primary question-text">
+                                                    <p>@Html.Raw(itemdata.Question)</p>
+                                                </h3>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="inline option1 opt-div" id="A-@itemdata.Q_Id">
+                                                        <div class="form-check form-check-success" onclick="subbtn();">
+                                                            <span class="opt">A</span>
+                                                            <label class="form-check-label">
+                                                                @Html.Raw(itemdata.OptionA)
+                                                                <i class="input-helper"></i>
+                                                                <i class="input-helper"></i>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="inline option2 opt-div" id="B-@itemdata.Q_Id">
+                                                        <div class="form-check form-check-success" onclick="subbtn();">
+                                                            <span class="opt">B</span>
+                                                            <label class="form-check-label">
+                                                                @Html.Raw(itemdata.OPtionB)
+
+                                                                <i class="input-helper"></i>
+                                                                <i class="input-helper"></i>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="inline option3 opt-div" id="C-@itemdata.Q_Id">
+                                                        <div class="form-check form-check-success" onclick="subbtn(this);">
+                                                            <span class="opt">C</span>
+                                                            <label class="form-check-label">
+                                                                @Html.Raw(itemdata.OptionC)
+
+                                                                <i class="input-helper"></i>
+                                                                <i class="input-helper"></i>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="inline option4 opt-div" id="D-@itemdata.Q_Id">
+                                                        <div class="form-check form-check-success" onclick="subbtn();">
+                                                            <span class="opt">D</span>
+                                                            <label class="form-check-label">
+                                                                @Html.Raw(itemdata.OptionD)
+
+                                                                <i class="input-helper"></i>
+                                                                <i class="input-helper"></i>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="col-12">
+                                                <div class="col-lg-12">
+                                                    <div class="soltion-wrap text-black mt-3" id="solution-@itemdata.Q_Id" style="">
+                                                        <h5 class="font-weight-bold">Solution: <span class="text-secondary">@Html.Raw(itemdata.Sloution)</span></h5>
+                                                        <p>Correct Answer: <span class="text-success font-weight-bold h3" style="vertical-align:text-bottom;">@itemdata.Answer </span></p>
+                                                        <p>@*Description:*@</p>
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+                                            <script type="text/javascript">
+                                                $('#response-div-@itemdata.Q_Id, response-div').click(function () {
+                                                    $('#show-div-@itemdata.Q_Id').slideToggle();
+                                                });
+                                                if ('@itemdata.Answer' == 'A') {
+                                                    $("#A-" + @itemdata.Q_Id).addClass('active');
+                                                }
+                                                else if ('@itemdata.Answer' == 'B') {
+                                                    $("#B-" +  @itemdata.Q_Id).addClass('active');
+                                                }
+                                                else if ('@itemdata.Answer' == 'C') {
+                                                    $("#C-" +  @itemdata.Q_Id).addClass('active');
+                                                }
+                                                else {
+                                                    $("#D-" +  @itemdata.Q_Id).addClass('active');
+
+                                        }
+                                        if ('@itemdata.Answergivenbyuser'!='@itemdata.Answer') {
+                                            if ('@itemdata.Answergivenbyuser' == 'A')
+                                            {
+                                                        $("#A-" + @itemdata.Q_Id).addClass('active-red');
+                                                }
+                                            else if ('@itemdata.Answergivenbyuser' == 'B')
+                                            {
+                                                        $("#B-" +  @itemdata.Q_Id).addClass('active-red');
+                                                }
+                                            else if ('@itemdata.Answergivenbyuser' == 'C')
+                                            {
+                                                        $("#C-" +  @itemdata.Q_Id).addClass('active-red');
+                                                }
+                                                else {
+                                                        $("#D-" +  @itemdata.Q_Id).addClass('active-red');
+
+                                            }
+                                        }
+                                         if ('@itemdata.Wronganswergivenbyuser'!=null) {
+                                            if ('@itemdata.Wronganswergivenbyuser' == 'A')
+                                            {
+                                                $("#A-" + @itemdata.Q_Id).addClass('active-orange');
+                                                }
+                                            else if ('@itemdata.Wronganswergivenbyuser' == 'B')
+                                            {
+                                                $("#B-" +  @itemdata.Q_Id).addClass('active-orange');
+                                                }
+                                            else if ('@itemdata.Wronganswergivenbyuser' == 'C')
+                                            {
+                                                $("#C-" +  @itemdata.Q_Id).addClass('active-orange');
+                                                }
+                                                else if('@itemdata.Wronganswergivenbyuser' == 'D'){
+                                                $("#D-" +  @itemdata.Q_Id).addClass('active-orange');
+
+                                            }
+                                        }
+                                            </script>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </td>
+                        </tr>
+                        counter2++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title h3 text-dark" id="exampleModalLabel">Report</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="closeForm()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body pl-4 pr-4 pt-2">
+                <p>Question ID: <strong class="text-dark" id="report1id">552</strong></p>
+                <div class="form-group">
+                    <label class="control-label">Report:</label>
+                    <textarea class="form-control" id="Reporttext" rows="4" placeholder="Write report here..."></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="button" onclick="submitreport()" class="btn btn-primary">Submit</button>
+                </div>
+            </div>
+            @*<div class="modal-footer text-center">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>*@
+        </div>
+    </div>
+</div>
+<script>
+    function closeForm() {
+        document.getElementById("exampleModal").style.display = "none";
+        $('#exampleModal').css({ 'opacity': '0', 'background': 'none' })
+    }
+    function submitreport() {
+
+        if ($('#Reporttext').val() != "") {
+            $.ajax({
+                url: "../../Curriculum/Submitreport?Q_Id=" + $('#report1id').html() + "&reporttext=" + $('#Reporttext').val(),
+                datatype: "json",
+                success: function (result) {
+                    alert('Thanks for reporting.Our team will get in touch soon.');
+                    $('#exampleModal').modal('hide');
+                    $('#Reporttext').val('');
+                    document.getElementById("exampleModal").style.display = "none";
+                    $('#exampleModal').css({ 'opacity': '0', 'background': 'none' })
+                    //rzp1.open();
+                    //e.preventDefault();
+                    //alert($('#lblreceipt').val(result), result);
+                    //$('#lblamount').text(amount)
+                }
+            });
+        }
+        else {
+            alert('Please enter valid data');
+        }
+    }
+    function showreportpopup(q_id) {
+        $('#report1id').html(q_id);
+        jQuery.noConflict();
+        //$('#exampleModal').modal('toggle');
+        document.getElementById("exampleModal").style.display = "block";
+        $('#exampleModal').css({ 'opacity': '1', 'background': 'rgba(0,0,0,0.2)' });
+    }
+    $(document).ready(function () {
+
+
+        setTimeout(function () {
+            $('.js-container').show();
+            $(".toast-wrap").show();
+        }, 1000);
+    });
+    setTimeout(function () { $('.toast-wrap').hide(); $('canvas').hide(); }, 4000);
+    setTimeout(function () { $('.js-container').hide(); }, 4000);
+
+
+
+    const Confettiful = function (el) {
+        this.el = el;
+        this.containerEl = null;
+
+        this.confettiFrequency = 3;
+        this.confettiColors = ['#fce18a', '#ff726d', '#b48def', '#f4306d'];
+        this.confettiAnimations = ['slow', 'medium', 'fast'];
+
+        this._setupElements();
+        this._renderConfetti();
+    };
+
+    Confettiful.prototype._setupElements = function () {
+        const containerEl = document.createElement('div');
+        const elPosition = this.el.style.position;
+
+        if (elPosition !== 'relative' || elPosition !== 'absolute') {
+            this.el.style.position = 'relative';
+        }
+
+        containerEl.classList.add('confetti-container');
+
+        this.el.appendChild(containerEl);
+
+        this.containerEl = containerEl;
+    };
+
+    Confettiful.prototype._renderConfetti = function () {
+        this.confettiInterval = setInterval(() => {
+            const confettiEl = document.createElement('div');
+            const confettiSize = (Math.floor(Math.random() * 3) + 7) + 'px';
+            const confettiBackground = this.confettiColors[Math.floor(Math.random() * this.confettiColors.length)];
+            const confettiLeft = (Math.floor(Math.random() * this.el.offsetWidth)) + 'px';
+            const confettiAnimation = this.confettiAnimations[Math.floor(Math.random() * this.confettiAnimations.length)];
+
+            confettiEl.classList.add('confetti', 'confetti--animation-' + confettiAnimation);
+            confettiEl.style.left = confettiLeft;
+            confettiEl.style.width = confettiSize;
+            confettiEl.style.height = confettiSize;
+            confettiEl.style.backgroundColor = confettiBackground;
+
+            confettiEl.removeTimeout = setTimeout(function () {
+                confettiEl.parentNode.removeChild(confettiEl);
+            }, 3000);
+
+            this.containerEl.appendChild(confettiEl);
+        }, 25);
+    };
+
+    window.confettiful = new Confettiful(document.querySelector('.js-container'));
+
+
+
+</script>
+
+
+<style>
+    .modal-dialog {
+        max-width: 240px;
+        top: 20%;
+    }
+
+    .custom-fieldset label {
+        margin: -44px auto;
+        float: none;
+    }
+
+
+
+    .form-check {
+        display: flex;
+        margin-bottom: 20px;
+        padding: 14px 10px;
+        border: 1px solid #f5f5f5;
+        cursor: pointer;
+        line-height: 2;
+        border-radius: 5px;
+        background-color: #fff;
+        box-shadow: 0px 1px 4px -2px rgba(0,0,0,0.9);
+    }
+
+        .form-check .form-check-label {
+            display: flex;
+            margin-left: 5px;
+            color: #000;
+            font-size: 17px;
+            cursor: pointer;
+            margin-bottom: auto;
+            margin-top: auto;
+        }
+
+            .form-check .form-check-label input {
+                width: 100%;
+                height: 100%
+            }
+
+            .form-check .form-check-label img {
+                max-width: 100%;
+                max-height: 85px;
+            }
+
+            .form-check .form-check-label span {
+                margin-top: auto;
+                margin-bottom: auto;
+            }
+
+    span.opt {
+        color: #fcb61f;
+        z-index: 1;
+        font-size: 14px;
+        background: #fff;
+        font-weight: bold;
+        /* border-top-right-radius: 35px; */
+        padding: 0 10px;
+        margin-top: auto;
+        margin-bottom: auto;
+        height: auto;
+    }
+
+    .inline.active .form-check {
+        border: 2px solid #00e807;
+        line-height: 38px;
+        line-height: 2;
+        box-shadow: none;
+    }
+
+    .inline.active-red .form-check {
+        border: 2px solid #ff0000;
+        line-height: 38px;
+        line-height: 2;
+        box-shadow: none;
+    }
+
+    .inline.active-orange .form-check {
+        border: 2px solid #FFA500;
+        line-height: 38px;
+        line-height: 2;
+        box-shadow: none;
+    }
+
+    .inline.active span.opt {
+        /*background: #00e807;
+        color: #fff;
+        border-right: 1px solid #00e807;
+        line-height: 2.5;*/
+    }
+
+
+
+    .form-check-success.form-check label input[type="checkbox"] + .input-helper:before, .form-check-success.form-check label input[type="radio"] + .input-helper:before,
+    .inline.active .form-check-success.form-check label input[type="checkbox"] + .input-helper:before, .inline.active .form-check-success.form-check label input[type="radio"] + .input-helper:before {
+        border-color: transparent;
+        background: transparent;
+    }
+
+    .form-check .form-check-label input[type="radio"]:disabled + .input-helper:before,
+    .form-check .form-check-label input[type="radio"]:disabled:checked + .input-helper:before {
+        border-color: transparent;
+        background: transparent;
+    }
+
+    .bg-color-pink {
+        background: rgba(237, 21, 89, 0.05);
+        display: list-item;
+        padding-top: 190px;
+        position: relative;
+        background-image: url(../../Content/assets/images/body-bg-images.png);
+        background-blend-mode: soft-light;
+    }
+
+    .box-shadow {
+        box-shadow: 0 1px 6px -1px rgba(0, 0, 0,0.2);
+        border-radius: 10px;
+    }
+
+    .text-green {
+        color: #26ff2d;
+    }
+
+    .anim.is-active, .anim.de-active {
+        -webkit-animation: shockwaveJump 1s ease-out infinite;
+        animation: shockwaveJump 1s ease-out infinite;
+    }
+
+
+
+        .anim.is-active:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            animation: shockwave 1s .65s ease-out infinite;
+        }
+
+        .anim.de-active:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            animation: shockwave1 1s .65s ease-out infinite;
+        }
+
+    .form-check {
+        cursor: auto;
+    }
+
+    .bgi-size-cover {
+        background-image: url(../../Content/assets/images/bg-6.jpg);
+        background: linear-gradient( 82.95deg, #BF3240 -6.56%, #7E36D9 122.43%), #FF5A43;
+        background-size: cover;
+        background-repeat: no-repeat;
+        padding: 45px 80px 50px;
+        border-radius: 10px;
+    }
+
+    .sticky {
+        position: fixed;
+        top: 45px;
+        z-index: 10;
+    }
+
+        .sticky tr th:first-child {
+            width: 118px;
+        }
+
+        .sticky tr th:nth-child(2) {
+            width: 726px;
+        }
+
+        .sticky tr th:nth-child(3) {
+            width: 115px;
+        }
+
+        .sticky tr th:last-child {
+            width: 136px;
+        }
+</style>
+
+
+
+
+
+
